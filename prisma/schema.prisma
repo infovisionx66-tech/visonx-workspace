@@ -1,0 +1,607 @@
+// Prisma schema for VisionX ERP
+// Database: Neon PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  TEACHER
+  STUDENT
+  COLLEGE
+  COLLEGE_TEACHER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum DurationType {
+  HOURS
+  DAYS
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+  COMPLETED
+  SUSPENDED
+}
+
+enum GeneralStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum AssignmentType {
+  QUESTION
+  TASK
+  PROJECT
+  QUIZ
+  PRACTICAL
+}
+
+enum AssignmentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum StudentAssignmentStatus {
+  PENDING
+  SUBMITTED
+  UNDER_REVIEW
+  REVISION_REQUIRED
+  APPROVED
+  COMPLETED
+  OVERDUE
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  REVISION_REQUIRED
+  APPROVED
+  REJECTED
+}
+
+enum ReviewAction {
+  APPROVED
+  REJECTED
+  REVISION_REQUESTED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LEAVE
+  HOLIDAY
+  HALF_DAY
+}
+
+enum EvaluationStatus {
+  DRAFT
+  SUBMITTED
+  PUBLISHED
+  REOPENED
+}
+
+enum ReportType {
+  ATTENDANCE
+  EVALUATION
+  COMPLETION
+  BATCH
+}
+
+model User {
+  id                  String      @id @default(uuid())
+  email               String      @unique
+  username            String?     @unique
+  passwordHash        String
+  role                Role        @default(STUDENT)
+  collegeId           String?
+  status              UserStatus  @default(ACTIVE)
+  failedLoginAttempts Int         @default(0)
+  lockedUntil         DateTime?
+  mustChangePassword  Boolean     @default(false)
+  lastLoginAt         DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  deletedAt           DateTime?
+  createdById         String?
+  updatedById         String?
+
+  college             College?        @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+  studentProfile      StudentProfile?
+  teacherProfile      TeacherProfile?
+  auditLogs           AuditLog[]
+  notifications       Notification[]
+  attendancesMarked   Attendance[]    @relation("UserAttendancesMarked")
+  attendancesValidated Attendance[]   @relation("UserAttendancesValidated")
+
+  @@index([email])
+  @@index([username])
+  @@index([collegeId])
+  @@index([role])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model College {
+  id          String        @id @default(uuid())
+  name        String        @unique
+  code        String?       @unique
+  email       String?
+  phone       String?
+  address     String?
+  location    String?
+  status      GeneralStatus @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  collegeSubjects CollegeSubject[]
+  students        StudentProfile[]
+  teachers        TeacherProfile[]
+  users           User[]
+
+  @@index([name])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model CollegeSubject {
+  id        String        @id @default(uuid())
+  name      String
+  code      String?
+  collegeId String?
+  status    GeneralStatus @default(ACTIVE)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+
+  college   College?      @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  students  StudentProfile[]
+
+  @@index([collegeId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model InternshipSubject {
+  id          String        @id @default(uuid())
+  name        String        @unique
+  description String?
+  status      GeneralStatus @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  students            StudentProfile[]
+  assignments         Assignment[]
+  evaluationTemplates EvaluationTemplate[]
+  teachers            TeacherInternshipSubject[]
+  durationOptions     InternshipSubjectDurationOption[]
+
+  @@index([name])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model DurationOption {
+  id        String        @id @default(uuid())
+  type      DurationType
+  value     Int
+  label     String
+  status    GeneralStatus @default(ACTIVE)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  internshipSubjects InternshipSubjectDurationOption[]
+
+  @@index([type])
+  @@index([status])
+}
+
+model InternshipSubjectDurationOption {
+  id                  String            @id @default(uuid())
+  internshipSubjectId String
+  durationOptionId    String
+
+  internshipSubject   InternshipSubject @relation(fields: [internshipSubjectId], references: [id], onDelete: Cascade)
+  durationOption      DurationOption    @relation(fields: [durationOptionId], references: [id], onDelete: Cascade)
+
+  @@unique([internshipSubjectId, durationOptionId])
+}
+
+model StudentProfile {
+  id                            String         @id @default(uuid())
+  userId                        String         @unique
+  name                          String
+  universityId                  String         @unique
+  collegeId                     String
+  collegeSubjectId              String
+  internshipSubjectId           String
+  startingDate                  DateTime
+  durationType                  DurationType
+  durationValue                 Int
+  status                        StudentStatus  @default(ACTIVE)
+  completionDate                DateTime?
+  overallProgress               Float          @default(0)
+  attendancePercentage          Float          @default(0)
+  assignmentCompletionPercentage Float         @default(0)
+  evaluationScore               Float?
+  createdAt                     DateTime       @default(now())
+  updatedAt                     DateTime       @updatedAt
+  deletedAt                     DateTime?
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college           College            @relation(fields: [collegeId], references: [id])
+  collegeSubject    CollegeSubject     @relation(fields: [collegeSubjectId], references: [id])
+  internshipSubject InternshipSubject  @relation(fields: [internshipSubjectId], references: [id])
+
+  teachers          TeacherStudent[]
+  assignments       StudentAssignment[]
+  submissions       Submission[]
+  attendances       Attendance[]
+  evaluations       Evaluation[]
+  reports           Report[]
+
+  @@index([userId])
+  @@index([universityId])
+  @@index([collegeId])
+  @@index([collegeSubjectId])
+  @@index([internshipSubjectId])
+  @@index([status])
+  @@index([startingDate])
+  @@index([deletedAt])
+}
+
+model TeacherProfile {
+  id          String        @id @default(uuid())
+  userId      String        @unique
+  name        String
+  phone       String?
+  department  String?
+  collegeId   String?
+  status      GeneralStatus @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  user                User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college             College?                   @relation(fields: [collegeId], references: [id], onDelete: SetNull)
+  assignedStudents    TeacherStudent[]
+  assignedSubjects    TeacherInternshipSubject[]
+  createdAssignments Assignment[]
+  reviews             SubmissionReview[]
+  evaluations         Evaluation[]
+
+  @@index([userId])
+  @@index([collegeId])
+  @@index([name])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model TeacherStudent {
+  id          String         @id @default(uuid())
+  teacherId   String
+  studentId   String
+  assignedAt  DateTime       @default(now())
+  assignedById String?
+
+  teacher     TeacherProfile @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  student     StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([teacherId, studentId])
+  @@index([teacherId])
+  @@index([studentId])
+}
+
+model TeacherInternshipSubject {
+  id                  String            @id @default(uuid())
+  teacherId           String
+  internshipSubjectId String
+  assignedAt          DateTime          @default(now())
+
+  teacher             TeacherProfile    @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  internshipSubject   InternshipSubject @relation(fields: [internshipSubjectId], references: [id], onDelete: Cascade)
+
+  @@unique([teacherId, internshipSubjectId])
+  @@index([teacherId])
+  @@index([internshipSubjectId])
+}
+
+model Assignment {
+  id                  String           @id @default(uuid())
+  title               String
+  description         String
+  question            String
+  instructions        String?
+  type                AssignmentType   @default(QUESTION)
+  internshipSubjectId String
+  teacherId           String
+  maxMarks            Float            @default(100)
+  startDate           DateTime         @default(now())
+  deadline            DateTime
+  attachmentUrl       String?
+  attachmentName      String?
+  status              AssignmentStatus @default(PUBLISHED)
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  deletedAt           DateTime?
+
+  internshipSubject   InternshipSubject   @relation(fields: [internshipSubjectId], references: [id])
+  teacher             TeacherProfile      @relation(fields: [teacherId], references: [id])
+  studentAssignments  StudentAssignment[]
+  submissions         Submission[]
+
+  @@index([internshipSubjectId])
+  @@index([teacherId])
+  @@index([deadline])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model StudentAssignment {
+  id           String                  @id @default(uuid())
+  assignmentId String
+  studentId    String
+  assignedAt   DateTime                @default(now())
+  status       StudentAssignmentStatus @default(PENDING)
+
+  assignment   Assignment              @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      StudentProfile          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, studentId])
+  @@index([assignmentId])
+  @@index([studentId])
+  @@index([status])
+}
+
+model Submission {
+  id             String           @id @default(uuid())
+  assignmentId   String
+  studentId      String
+  currentVersion Int              @default(1)
+  status         SubmissionStatus @default(SUBMITTED)
+  marks          Float?
+  feedback       String?
+  reviewedAt     DateTime?
+  reviewedById   String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  assignment     Assignment          @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student        StudentProfile      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  versions       SubmissionVersion[]
+  reviews        SubmissionReview[]
+
+  @@unique([assignmentId, studentId])
+  @@index([assignmentId])
+  @@index([studentId])
+  @@index([status])
+}
+
+model SubmissionVersion {
+  id             String           @id @default(uuid())
+  submissionId   String
+  versionNumber  Int
+  fileKey        String
+  fileName       String
+  fileSize       Int
+  mimeType       String
+  fileUrl        String
+  uploadedAt     DateTime         @default(now())
+  uploadedById   String
+  status         SubmissionStatus @default(SUBMITTED)
+  teacherComment String?
+
+  submission     Submission       @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId])
+  @@index([versionNumber])
+}
+
+model SubmissionReview {
+  id            String         @id @default(uuid())
+  submissionId  String
+  teacherId     String
+  versionNumber Int
+  marks         Float?
+  feedback      String?
+  action        ReviewAction
+  reviewedAt    DateTime       @default(now())
+
+  submission    Submission     @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  teacher       TeacherProfile @relation(fields: [teacherId], references: [id])
+
+  @@index([submissionId])
+  @@index([teacherId])
+}
+
+model Attendance {
+  id          String           @id @default(uuid())
+  studentId   String
+  date        DateTime
+  status      AttendanceStatus @default(PRESENT)
+  checkInTime String?
+  checkOutTime String?
+  hoursWorked Float?
+  remarks       String?
+  markedById    String
+  isValidated   Boolean          @default(true)
+  validatedById String?
+  validatedAt   DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  deletedAt     DateTime?
+
+  student       StudentProfile   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  markedBy      User             @relation("UserAttendancesMarked", fields: [markedById], references: [id])
+  validatedBy   User?            @relation("UserAttendancesValidated", fields: [validatedById], references: [id])
+
+  @@unique([studentId, date])
+  @@index([studentId])
+  @@index([date])
+  @@index([status])
+  @@index([isValidated])
+  @@index([markedById])
+  @@index([validatedById])
+  @@index([deletedAt])
+}
+
+model EvaluationTemplate {
+  id                  String                      @id @default(uuid())
+  name                String
+  description         String?
+  internshipSubjectId String?
+  totalMarks          Float                       @default(100)
+  passingMarks        Float                       @default(50)
+  isDefault           Boolean                     @default(false)
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+  deletedAt           DateTime?
+
+  internshipSubject   InternshipSubject?          @relation(fields: [internshipSubjectId], references: [id])
+  categories          EvaluationTemplateCategory[]
+  evaluations         Evaluation[]
+
+  @@index([internshipSubjectId])
+  @@index([deletedAt])
+}
+
+model EvaluationTemplateCategory {
+  id         String             @id @default(uuid())
+  templateId String
+  name       String
+  maxScore   Float
+  orderIndex Int                @default(0)
+
+  template   EvaluationTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@index([templateId])
+  @@index([orderIndex])
+}
+
+model Evaluation {
+  id               String                    @id @default(uuid())
+  studentId        String
+  templateId       String
+  teacherId        String
+  status           EvaluationStatus          @default(DRAFT)
+  totalScore       Float                     @default(0)
+  maxPossibleScore Float                     @default(100)
+  percentage       Float                     @default(0)
+  grade            String?
+  teacherComments  String?
+  finalRemarks     String?
+  evaluatedAt      DateTime?
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+  deletedAt        DateTime?
+
+  student          StudentProfile            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  template         EvaluationTemplate        @relation(fields: [templateId], references: [id])
+  teacher          TeacherProfile            @relation(fields: [teacherId], references: [id])
+  scores           EvaluationScore[]
+
+  @@unique([studentId, templateId])
+  @@index([studentId])
+  @@index([templateId])
+  @@index([teacherId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model EvaluationScore {
+  id           String     @id @default(uuid())
+  evaluationId String
+  categoryName String
+  score        Float
+  maxScore     Float
+  comments     String?
+
+  evaluation   Evaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+
+  @@index([evaluationId])
+}
+
+model Report {
+  id            String     @id @default(uuid())
+  reportNumber  String     @unique
+  type          ReportType
+  studentId     String?
+  generatedById String
+  fileUrl       String?
+  metadataJson  String
+  generatedAt   DateTime   @default(now())
+
+  student       StudentProfile? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([reportNumber])
+  @@index([type])
+  @@index([studentId])
+  @@index([generatedAt])
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  userId        String?
+  userEmail     String?
+  role          String?
+  action        String
+  entity        String
+  entityId      String?
+  previousValue String?
+  newValue      String?
+  ipAddress     String?
+  userAgent     String?
+  createdAt     DateTime @default(now())
+
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([entity])
+  @@index([entityId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model SystemSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+
+  @@index([key])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("INFO")
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([read])
+  @@index([createdAt])
+}

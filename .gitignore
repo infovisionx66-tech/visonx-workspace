@@ -1,0 +1,77 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Environment Variables & Secrets (CRITICAL)
+.env
+.env*.local
+.env.development
+.env.test
+.env.production
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+token.json
+gdrive-token.json
+
+# Next.js Build Output & Cache
+/.next/
+/out/
+/build
+/dist
+
+# TypeScript Artifacts & Caches
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
+
+# Testing & Coverage
+/coverage
+/.nyc_output
+*.lcov
+
+# Debug & System Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Local Document Storage & Submissions (User Uploads)
+/storage/*
+!/storage/.gitkeep
+/storage/submissions/*
+!/storage/submissions/.gitkeep
+
+# Temporary Scratch Scripts
+/scratch/
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# IDE & Editor Files
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# Deployment Platforms
+.vercel
