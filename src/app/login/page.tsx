@@ -259,10 +259,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex flex-col justify-center py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
       {/* Brand Header */}
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md p-2.5 border border-white/20 shadow-xl mb-3">
+        <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#edf2fe] p-2.5 border border-blue-100 shadow-xl mb-3">
           <div className="relative w-full h-full">
             <Image
               src="/logo.png"
@@ -273,14 +273,21 @@ export default function LoginPage() {
             />
           </div>
         </div>
-        <h2 className="text-3xl font-extrabold tracking-tight text-white uppercase">visionx workspace</h2>
-        <p className="mt-1 text-xs text-blue-200 uppercase tracking-widest font-semibold">
-          for the future
-        </p>
+        <div className="flex flex-col items-center justify-center">
+          <span className="text-2xl sm:text-3xl font-black tracking-tight text-blue-500 uppercase leading-none">
+            VISIONX
+          </span>
+          <span className="text-2xl sm:text-3xl font-black tracking-tight text-blue-500 uppercase leading-none mt-1">
+            WORKSPACE
+          </span>
+          <p className="mt-2 text-xs text-slate-400 uppercase tracking-[0.2em] font-bold">
+            FOR THE FUTURE
+          </p>
+        </div>
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-white/95 backdrop-blur-xl py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-white/40">
+      <div className="mt-4 sm:mt-6 sm:mx-auto sm:w-full sm:max-w-lg">
+        <div className="bg-white/95 backdrop-blur-xl py-6 px-4 sm:py-8 sm:px-10 shadow-2xl rounded-2xl border border-white/40">
 
           {/* Error Alert */}
           {error && (

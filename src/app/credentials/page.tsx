@@ -200,7 +200,7 @@ export default function CredentialsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <KeyRound className="w-5 h-5 text-blue-" />
+              <KeyRound className="w-5 h-5 text-blue-600" />
               Login Credentials Management
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -239,7 +239,7 @@ export default function CredentialsPage() {
               onClick={() => setActiveTab('COLLEGES')}
               className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
                 activeTab === 'COLLEGES'
-                  ? 'bg-blue- text-white shadow-sm'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -252,7 +252,7 @@ export default function CredentialsPage() {
               onClick={() => setActiveTab('TEACHERS')}
               className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
                 activeTab === 'TEACHERS'
-                  ? 'bg-blue- text-white shadow-sm'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -268,7 +268,7 @@ export default function CredentialsPage() {
               placeholder={`Search ${activeTab.toLowerCase()} by name or username...`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 focus:border-blue-"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 focus:border-blue-200"
             />
           </div>
         </div>
@@ -308,12 +308,12 @@ export default function CredentialsPage() {
                         <td className="py-3 px-4">
                           <span className="font-bold text-slate-900 block">{c.collegeName}</span>
                           {c.collegeCode && (
-                            <span className="text-[10px] font-mono text-blue- bg-blue- px-1.5 py-0.5 rounded">
+                            <span className="text-[10px] font-mono text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">
                               {c.collegeCode}
                             </span>
                           )}
                         </td>
-                        <td className="py-3 px-4 font-mono font-bold text-blue-">
+                        <td className="py-3 px-4 font-mono font-bold text-blue-600">
                           {c.username}
                         </td>
                         <td className="py-3 px-4 text-slate-600">
@@ -347,7 +347,7 @@ export default function CredentialsPage() {
                                 type: 'College',
                               })
                             }
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue- bg-blue- hover:bg-blue- border border-blue- rounded-lg transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
                             Reset Password
@@ -398,7 +398,7 @@ export default function CredentialsPage() {
                         <td className="py-3 px-4 font-semibold text-slate-800">
                           {t.collegeName}
                         </td>
-                        <td className="py-3 px-4 font-mono font-bold text-blue-">
+                        <td className="py-3 px-4 font-mono font-bold text-blue-600">
                           {t.username}
                         </td>
                         <td className="py-3 px-4 text-slate-600">
@@ -430,7 +430,7 @@ export default function CredentialsPage() {
                                 institution: t.collegeName,
                               })
                             }
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue- bg-blue- hover:bg-blue- border border-blue- rounded-lg transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
                             Reset Password
@@ -462,7 +462,7 @@ export default function CredentialsPage() {
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
               <p>
                 <strong className="text-slate-700">Account Username:</strong>{' '}
-                <span className="font-mono text-blue- font-bold">{targetAccount?.username}</span>
+                <span className="font-mono text-blue-700 font-bold">{targetAccount?.username}</span>
               </p>
               {targetAccount?.institution && (
                 <p>
@@ -479,7 +479,7 @@ export default function CredentialsPage() {
                 <button
                   type="button"
                   onClick={() => setNewPassword(generateRandomPassword())}
-                  className="text-[11px] font-semibold text-blue- hover:text-blue- flex items-center gap-1"
+                  className="text-[11px] font-semibold text-blue-600 hover:text-blue-700600 flex items-center gap-1"
                 >
                   <RefreshCw className="w-3 h-3" />
                   Generate Random
@@ -493,7 +493,7 @@ export default function CredentialsPage() {
                   minLength={6}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono font-bold"
+                  className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono font-bold"
                 />
               </div>
             </div>
@@ -504,7 +504,7 @@ export default function CredentialsPage() {
                 id="forceChangeCheck"
                 checked={forceChange}
                 onChange={(e) => setForceChange(e.target.checked)}
-                className="w-4 h-4 text-blue- rounded border-slate-300 focus:ring-blue-"
+                className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
               />
               <label htmlFor="forceChangeCheck" className="text-xs text-slate-700 font-medium">
                 Force password change on next login (Recommended)
@@ -522,7 +522,7 @@ export default function CredentialsPage() {
               <button
                 type="submit"
                 disabled={resetLoading}
-                className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm disabled:opacity-50 flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm disabled:opacity-50 flex items-center gap-1.5"
               >
                 {resetLoading ? 'Resetting...' : 'Save & Issue Password'}
               </button>
@@ -538,24 +538,24 @@ export default function CredentialsPage() {
           description="Copy and share these credentials securely with the user."
         >
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-blue- border border-blue- space-y-3">
+            <div className="p-4 rounded-xl bg-blue-50 border border-blue-200200 space-y-3">
               <div>
-                <span className="text-[10px] uppercase font-bold text-blue- block">Username</span>
+                <span className="text-[10px] uppercase font-bold text-blue-700 block">Username</span>
                 <span className="font-mono text-sm font-bold text-slate-900 block">
                   {successResult?.username}
                 </span>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-blue- block">Temporary Password</span>
-                <div className="flex items-center justify-between mt-1 p-2.5 bg-white border border-blue- rounded-lg">
-                  <span className="font-mono text-base font-bold text-blue- tracking-wider">
+                <span className="text-[10px] uppercase font-bold text-blue-700 block">Temporary Password</span>
+                <div className="flex items-center justify-between mt-1 p-2.5 bg-white border border-blue-200 rounded-lg">
+                  <span className="font-mono text-base font-bold text-blue-600 tracking-wider">
                     {successResult?.tempPassword}
                   </span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(successResult?.tempPassword || '')}
-                    className="p-1.5 rounded text-blue- hover:bg-blue- transition-colors flex items-center gap-1 text-xs font-semibold"
+                    className="p-1.5 rounded text-blue-600600 hover:bg-blue-50 transition-colors flex items-center gap-1 text-xs font-semibold"
                   >
                     {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                     <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -572,7 +572,7 @@ export default function CredentialsPage() {
               <button
                 type="button"
                 onClick={() => setSuccessResult(null)}
-                className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm"
+                className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm"
               >
                 Done
               </button>

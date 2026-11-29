@@ -145,7 +145,7 @@ export default function StudentsPage() {
         <div>
           <Link
             href={`/students/${row.id}`}
-            className="font-bold text-slate-900 hover:text-blue- transition-colors"
+            className="font-bold text-slate-900 hover:text-blue-600 transition-colors"
           >
             {row.name}
           </Link>
@@ -156,7 +156,7 @@ export default function StudentsPage() {
     {
       header: 'University ID',
       accessorKey: 'universityId',
-      cell: (row) => <span className="font-mono text-xs font-semibold text-blue-">{row.universityId}</span>,
+      cell: (row) => <span className="font-mono text-xs font-semibold text-blue-600">{row.universityId}</span>,
     },
     {
       header: 'College & Dept',
@@ -208,7 +208,7 @@ export default function StudentsPage() {
           </div>
           <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-blue- rounded-full"
+              className="h-full bg-blue-600 rounded-full"
               style={{ width: `${row.overallProgress}%` }}
             />
           </div>
@@ -221,7 +221,7 @@ export default function StudentsPage() {
         <div className="flex items-center gap-1">
           <Link
             href={`/students/${row.id}`}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-blue- hover:bg-blue- transition-colors"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
             title="View Student Profile"
           >
             <Eye className="w-4 h-4" />
@@ -271,7 +271,7 @@ export default function StudentsPage() {
           {isAdmin && (
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-colors"
             >
               <UserPlus className="w-4 h-4" />
               Create / Enroll Student
@@ -290,7 +290,7 @@ export default function StudentsPage() {
           filters={
             <>
               {isViewOnly ? (
-                <div className="text-xs bg-blue- text-blue- border border-blue- rounded-lg px-2.5 py-1.5 font-bold flex items-center gap-1.5">
+                <div className="text-xs bg-blue-600 text-blue-600 border border-blue-200 rounded-lg px-2.5 py-1.5 font-bold flex items-center gap-1.5">
                   <span>🏛️ {user?.collegeName || 'Assigned College'}</span>
                 </div>
               ) : (
@@ -385,7 +385,7 @@ export default function StudentsPage() {
                       type="text"
                       value={tempPassword}
                       onChange={(e) => setTempPassword(e.target.value)}
-                      className="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                      className="flex-1 px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                     />
                     <button
                       type="button"
@@ -411,7 +411,7 @@ export default function StudentsPage() {
                     type="button"
                     onClick={handleResetPassword}
                     disabled={resetLoading}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-lg shadow-sm disabled:opacity-50"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm disabled:opacity-50"
                   >
                     {resetLoading ? 'Updating...' : 'Set Temporary Password'}
                   </button>

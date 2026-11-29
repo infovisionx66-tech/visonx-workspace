@@ -365,7 +365,7 @@ export default function TeachersPage() {
             {row.college?.name || 'Unassigned'}
           </span>
           {row.college?.code && (
-            <span className="text-[10px] font-mono text-blue- bg-blue- px-1 rounded">
+            <span className="text-[10px] font-mono text-blue-700 bg-blue-50 px-1 rounded">
               {row.college.code}
             </span>
           )}
@@ -375,7 +375,7 @@ export default function TeachersPage() {
     {
       header: 'Username',
       cell: (row) => (
-        <span className="font-mono text-xs font-bold text-blue-">
+        <span className="font-mono text-xs font-bold text-blue-600">
           {row.user?.username || '-'}
         </span>
       ),
@@ -415,7 +415,7 @@ export default function TeachersPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenAssignModal(row)}
-                  className="px-2 py-1 text-xs font-semibold text-blue- bg-blue- hover:bg-blue- rounded-lg transition-colors"
+                  className="px-2 py-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
                   title="Assign Cohort"
                 >
                   Cohort
@@ -423,7 +423,7 @@ export default function TeachersPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenEdit(row)}
-                  className="p-1.5 text-slate-500 hover:text-blue- rounded-lg hover:bg-slate-100 transition-colors"
+                  className="p-1.5 text-slate-500 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors"
                   title="Edit Teacher"
                 >
                   <Edit2 className="w-4 h-4" />
@@ -449,7 +449,7 @@ export default function TeachersPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-blue-" />
+              <GraduationCap className="w-5 h-5 text-blue-600" />
               {isViewOnly ? 'College Faculty & Teachers' : 'College Teacher Management'}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -463,7 +463,7 @@ export default function TeachersPage() {
             <button
               type="button"
               onClick={handleOpenCreateModal}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-colors"
             >
               <UserPlus className="w-4 h-4" />
               Add College Teacher
@@ -473,8 +473,8 @@ export default function TeachersPage() {
 
         {/* View-Only Alert for College */}
         {isViewOnly && (
-          <div className="p-3.5 rounded-xl bg-blue- border border-blue-/80 text-blue- text-xs flex items-center gap-2.5">
-            <Eye className="w-4 h-4 text-blue- flex-shrink-0" />
+          <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200200/80 text-blue-600 text-xs flex items-center gap-2.5">
+            <Eye className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <p>
               You are viewing the teachers assigned to <strong>{user?.collegeName || 'your college'}</strong>. As a view-only user, teacher modification and credential management are restricted to the ERP Administrator.
             </p>
@@ -488,7 +488,7 @@ export default function TeachersPage() {
             <select
               value={selectedCollegeFilter}
               onChange={(e) => setSelectedCollegeFilter(e.target.value)}
-              className="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-medium"
+              className="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-medium"
             >
               <option value="">All Colleges ({colleges.length})</option>
               {colleges.map((c) => (
@@ -533,7 +533,7 @@ export default function TeachersPage() {
                   required
                   value={collegeId}
                   onChange={(e) => setCollegeId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-medium"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-medium"
                 >
                   <option value="">-- Select Partner College --</option>
                   {colleges.map((c) => (
@@ -554,7 +554,7 @@ export default function TeachersPage() {
                   placeholder="e.g. Dr. John Doe"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -566,7 +566,7 @@ export default function TeachersPage() {
                   <select
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-medium"
                   >
                     <option value="">-- Select College Department --</option>
                     {collegeDepartments.map((d: any) => (
@@ -581,7 +581,7 @@ export default function TeachersPage() {
                     placeholder="e.g. Computer Science & Engineering"
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                   />
                 )}
               </div>
@@ -596,7 +596,7 @@ export default function TeachersPage() {
                   placeholder="john.doe@abccollege.edu"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -609,7 +609,7 @@ export default function TeachersPage() {
                   placeholder="+91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -622,7 +622,7 @@ export default function TeachersPage() {
                   placeholder="e.g. john_01"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono"
                 />
                 <p className="text-[10px] text-slate-400 mt-0.5">If left blank, email prefix will be used.</p>
               </div>
@@ -636,7 +636,7 @@ export default function TeachersPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono"
                 />
                 <p className="text-[10px] text-slate-400 mt-0.5">Hashed in database. User will be prompted to change.</p>
               </div>
@@ -777,7 +777,7 @@ export default function TeachersPage() {
                         if (e.target.checked) setAssignSubjectIds([...assignSubjectIds, sub.id]);
                         else setAssignSubjectIds(assignSubjectIds.filter((id) => id !== sub.id));
                       }}
-                      className="rounded border-slate-300 text-blue-"
+                      className="rounded border-slate-300 text-blue-600"
                     />
                     <span>{sub.name}</span>
                   </label>
@@ -799,7 +799,7 @@ export default function TeachersPage() {
                         if (e.target.checked) setAssignStudentIds([...assignStudentIds, st.id]);
                         else setAssignStudentIds(assignStudentIds.filter((id) => id !== st.id));
                       }}
-                      className="rounded border-slate-300 text-blue-"
+                      className="rounded border-slate-300 text-blue-600"
                     />
                     <div className="truncate">
                       <span className="font-semibold block truncate">{st.name}</span>
@@ -822,7 +822,7 @@ export default function TeachersPage() {
                 type="button"
                 disabled={assignLoading}
                 onClick={handleSaveAssignments}
-                className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm"
+                className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm"
               >
                 {assignLoading ? 'Saving...' : 'Save Assignments'}
               </button>
@@ -839,14 +839,14 @@ export default function TeachersPage() {
         >
           {successTempPassword ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-blue- border border-blue- space-y-2 text-xs">
-                <span className="font-bold text-blue- block">Temporary Password Generated:</span>
-                <div className="flex items-center justify-between p-2 bg-white rounded border border-blue-">
-                  <span className="font-mono text-base font-bold text-blue-">{successTempPassword}</span>
+              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200200 space-y-2 text-xs">
+                <span className="font-bold text-blue-700 block">Temporary Password Generated:</span>
+                <div className="flex items-center justify-between p-2 bg-white rounded border border-blue-200">
+                  <span className="font-mono text-base font-bold text-blue-600">{successTempPassword}</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(successTempPassword)}
-                    className="p-1 text-blue- hover:bg-blue- rounded text-xs font-semibold flex items-center gap-1"
+                    className="p-1 text-blue-600600 hover:bg-blue-50 rounded text-xs font-semibold flex items-center gap-1"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -860,7 +860,7 @@ export default function TeachersPage() {
                 <button
                   type="button"
                   onClick={() => setResetModalTeacher(null)}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl"
                 >
                   Done
                 </button>
@@ -883,7 +883,7 @@ export default function TeachersPage() {
                 </p>
                 <p>
                   <strong className="text-slate-700">Username:</strong>{' '}
-                  <span className="font-mono text-blue- font-bold">
+                  <span className="font-mono text-blue-700 font-bold">
                     {resetModalTeacher?.user?.username}
                   </span>
                 </p>
@@ -901,7 +901,7 @@ export default function TeachersPage() {
                     minLength={6}
                     value={tempPassword}
                     onChange={(e) => setTempPassword(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono font-bold"
+                    className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono font-bold"
                   />
                 </div>
               </div>
@@ -917,7 +917,7 @@ export default function TeachersPage() {
                 <button
                   type="submit"
                   disabled={resetLoading}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm disabled:opacity-50"
                 >
                   {resetLoading ? 'Resetting...' : 'Reset Password'}
                 </button>

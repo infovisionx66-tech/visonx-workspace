@@ -61,7 +61,7 @@ export default function StudentProfilePage() {
     return (
       <DashboardLayout>
         <div className="flex justify-center items-center py-24">
-          <div className="w-8 h-8 border-4 border-blue- border-t-blue- rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
         </div>
       </DashboardLayout>
     );
@@ -76,7 +76,7 @@ export default function StudentProfilePage() {
           <p className="text-xs text-slate-500 mt-1">{error || 'Student record not found.'}</p>
           <Link
             href="/students"
-            className="inline-block mt-4 px-4 py-2 text-xs font-semibold bg-blue- text-white rounded-lg"
+            className="inline-block mt-4 px-4 py-2 text-xs font-semibold bg-blue-600 text-white rounded-lg"
           >
             Back to Directory
           </Link>
@@ -100,7 +100,7 @@ export default function StudentProfilePage() {
                 <StatusBadge status={student.status} size="sm" />
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-slate-500">
-                <span className="font-mono font-semibold text-blue- bg-blue- px-2 py-0.5 rounded border border-blue-">
+                <span className="font-mono font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                   {student.universityId}
                 </span>
                 <span>{student.user.email}</span>
@@ -145,7 +145,7 @@ export default function StudentProfilePage() {
               onClick={() => setActiveTab(tab.id as any)}
               className={`py-3 px-3 border-b-2 font-medium transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'border-blue- text-blue- font-bold'
+                  ? 'border-blue-200 text-blue-700 font-bold'
                   : 'border-transparent text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -161,10 +161,10 @@ export default function StudentProfilePage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
                 <p className="text-[11px] font-bold text-slate-400 uppercase">Overall Progress</p>
-                <p className="text-2xl font-extrabold text-blue- mt-1">{student.overallProgress}%</p>
+                <p className="text-2xl font-extrabold text-blue-600 mt-1">{student.overallProgress}%</p>
                 <div className="h-1.5 w-full bg-slate-100 rounded-full mt-2 overflow-hidden">
                   <div
-                    className="h-full bg-blue- rounded-full"
+                    className="h-full bg-blue-600 rounded-full"
                     style={{ width: `${student.overallProgress}%` }}
                   />
                 </div>
@@ -254,7 +254,7 @@ export default function StudentProfilePage() {
                 Logged Attendance Records
               </h4>
               <span className="text-xs text-slate-500 font-medium">
-                Overall Rate: <strong className="text-blue-">{student.attendancePercentage}%</strong>
+                Overall Rate: <strong className="text-blue-600">{student.attendancePercentage}%</strong>
               </span>
             </div>
             <div className="overflow-x-auto">
@@ -321,7 +321,7 @@ export default function StudentProfilePage() {
                     <StatusBadge status={item.status} />
                     <Link
                       href={`/assignments/${item.assignmentId}`}
-                      className="px-3 py-1.5 text-xs font-semibold bg-blue- text-blue- rounded-lg hover:bg-blue-"
+                      className="px-3 py-1.5 text-xs font-semibold bg-blue-600 text-blue-600 rounded-lg hover:bg-blue-600"
                     >
                       View Details
                     </Link>
@@ -346,7 +346,7 @@ export default function StudentProfilePage() {
                     <div>
                       <h4 className="text-sm font-bold text-slate-800">{sub.assignment.title}</h4>
                       <p className="text-xs text-slate-500">
-                        Current Version: <strong className="text-blue-">v{sub.currentVersion}</strong> • Marks:{' '}
+                        Current Version: <strong className="text-blue-600">v{sub.currentVersion}</strong> • Marks:{' '}
                         {sub.marks !== null ? `${sub.marks} / ${sub.assignment.maxMarks}` : 'Under Review'}
                       </p>
                     </div>
@@ -354,7 +354,7 @@ export default function StudentProfilePage() {
                   </div>
 
                   {sub.feedback && (
-                    <div className="p-3 bg-blue-/60 rounded-lg border border-blue- text-xs text-blue-">
+                    <div className="p-3 bg-blue-50/60 rounded-lg border border-blue-200 text-xs text-blue-600">
                       <span className="font-bold">Mentor Feedback:</span> {sub.feedback}
                     </div>
                   )}
@@ -371,7 +371,7 @@ export default function StudentProfilePage() {
                           className="flex items-center justify-between p-2 rounded-lg bg-slate-50 text-xs"
                         >
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-blue-">v{ver.versionNumber}</span>
+                            <span className="font-bold text-blue-600">v{ver.versionNumber}</span>
                             <span className="text-slate-700">{ver.fileName}</span>
                             <span className="text-[10px] text-slate-400">
                               ({Math.round(ver.fileSize / 1024)} KB) •{' '}
@@ -391,7 +391,7 @@ export default function StudentProfilePage() {
                             <a
                               href={ver.fileUrl}
                               download={ver.fileName}
-                              className="p-1 text-slate-500 hover:text-blue-"
+                              className="p-1 text-slate-500 hover:text-blue-600"
                               title="Download"
                             >
                               <FileDown className="w-4 h-4" />
@@ -426,7 +426,7 @@ export default function StudentProfilePage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-extrabold text-blue- block">
+                      <span className="text-2xl font-extrabold text-blue-700 block">
                         {ev.totalScore} / {ev.maxPossibleScore} ({ev.percentage}%)
                       </span>
                       <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -449,7 +449,7 @@ export default function StudentProfilePage() {
                         {ev.scores.map((sc: any) => (
                           <tr key={sc.id}>
                             <td className="px-4 py-2.5 font-medium text-slate-800">{sc.categoryName}</td>
-                            <td className="px-4 py-2.5 font-bold text-blue-">{sc.score}</td>
+                            <td className="px-4 py-2.5 font-bold text-blue-600">{sc.score}</td>
                             <td className="px-4 py-2.5 text-slate-500">{sc.maxScore}</td>
                             <td className="px-4 py-2.5 text-slate-600">{sc.comments || '-'}</td>
                           </tr>
@@ -459,8 +459,8 @@ export default function StudentProfilePage() {
                   </div>
 
                   {ev.teacherComments && (
-                    <div className="p-4 rounded-xl bg-blue-/50 border border-blue- text-xs">
-                      <p className="font-bold text-blue- mb-1">Mentor Feedback:</p>
+                    <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 text-xs">
+                      <p className="font-bold text-blue-600 mb-1">Mentor Feedback:</p>
                       <p className="text-slate-700 leading-relaxed">{ev.teacherComments}</p>
                     </div>
                   )}

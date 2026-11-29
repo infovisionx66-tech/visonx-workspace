@@ -81,7 +81,7 @@ export default function SettingsPage() {
 
         <form onSubmit={handleSave} className="space-y-6">
           {/* General Brand Settings */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
               <SettingsIcon className="w-4 h-4 text-blue-600" />
               General Organization Identity
@@ -116,18 +116,21 @@ export default function SettingsPage() {
             </div>
 
             <div className="flex items-center gap-4 pt-2">
-              <div className="relative w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 p-1 flex items-center justify-center shrink-0">
-                <Image src="/logo.png" alt="VisionX Logo" fill className="object-contain" />
+              <div className="relative w-12 h-12 rounded-full bg-[#edf2fe] border border-blue-200 p-1.5 flex items-center justify-center shrink-0">
+                <Image src="/logo.png" alt="VisionX Logo" fill className="object-contain p-1" />
               </div>
-              <div>
-                <p className="text-xs font-semibold text-slate-800">System Brand Mark</p>
-                <p className="text-[11px] text-slate-400">Rendered on navigation headers and official generated PDF reports</p>
+              <div className="flex flex-col">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-xs font-black tracking-tight text-blue-600 uppercase">VISIONX</span>
+                  <span className="text-xs font-black tracking-tight text-blue-600 uppercase">WORKSPACE</span>
+                </div>
+                <span className="text-[9px] font-bold tracking-[0.16em] text-slate-400 uppercase mt-0.5">FOR THE FUTURE</span>
               </div>
             </div>
           </div>
 
           {/* Completion Rule Engine Criteria */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
               <Sliders className="w-4 h-4 text-blue-600" />
               Completion Engine & Compliance Thresholds
@@ -190,7 +193,7 @@ export default function SettingsPage() {
           </div>
 
           {/* PDF Storage & Upload Security */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
               <ShieldCheck className="w-4 h-4 text-blue-600" />
               File Upload & Security Architecture

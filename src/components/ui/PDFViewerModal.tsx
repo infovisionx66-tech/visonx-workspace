@@ -49,23 +49,25 @@ export function PDFViewerModal({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href={fileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              title="Open Fullscreen in New Tab"
             >
               <Maximize2 className="w-3.5 h-3.5" />
-              Fullscreen
+              <span className="hidden sm:inline">Fullscreen</span>
             </a>
             <a
               href={fileUrl}
               download={fileName}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
+              title="Download PDF"
             >
               <Download className="w-3.5 h-3.5" />
-              Download
+              <span className="hidden sm:inline">Download</span>
             </a>
           </div>
         </div>

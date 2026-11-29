@@ -45,10 +45,10 @@ export function DataTable<T extends { id?: string | number }>({
     <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
       {/* Table Header Controls */}
       {(onSearchChange || filters || actions) && (
-        <div className="p-4 border-b border-slate-100 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div className="flex flex-1 flex-wrap items-center gap-3">
+        <div className="p-3 sm:p-4 border-b border-slate-100 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div className="flex flex-1 flex-wrap items-center gap-2 sm:gap-3">
             {onSearchChange && (
-              <div className="relative min-w-64">
+              <div className="relative w-full sm:w-auto sm:min-w-64">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
@@ -61,12 +61,12 @@ export function DataTable<T extends { id?: string | number }>({
             )}
             {filters}
           </div>
-          {actions && <div className="flex items-center gap-2">{actions}</div>}
+          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
 
       {/* Table Content */}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto -webkit-overflow-scrolling-touch">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-slate-50/80 border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -125,8 +125,8 @@ export function DataTable<T extends { id?: string | number }>({
 
       {/* Pagination Controls */}
       {pagination && (
-        <div className="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <div>
+        <div className="p-3 sm:p-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="text-center sm:text-left">
             Showing{' '}
             <span className="font-semibold text-slate-700">
               {pagination.total > 0 ? (pagination.page - 1) * pagination.pageSize + 1 : 0}

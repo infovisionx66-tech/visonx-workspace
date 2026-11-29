@@ -120,39 +120,37 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       {mobileOpen && (
         <div
           onClick={onMobileClose}
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden transition-opacity"
         />
       )}
 
       {/* Sidebar container */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200/80 bg-white/95 backdrop-blur-md shadow-lg transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 max-w-[82vw] flex-col border-r border-slate-200/80 bg-white/95 backdrop-blur-md shadow-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand header */}
-        <div className="flex h-16 items-center justify-between px-4 sm:px-5 border-b border-slate-200/80 bg-white">
-          <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0 group">
-            <div className="relative w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-xs p-1 flex items-center justify-center shrink-0 group-hover:border-blue-400 group-hover:shadow-sm transition-all">
+        <div className="flex h-20 items-center justify-between px-4 sm:px-5 border-b border-slate-200/80 bg-white">
+          <Link href="/dashboard" className="flex items-center gap-3 min-w-0 group">
+            <div className="relative w-11 h-11 rounded-full bg-[#edf2fe] border border-blue-100 flex items-center justify-center shrink-0 p-1.5 group-hover:scale-105 transition-transform shadow-2xs">
               <Image
                 src="/logo.png"
                 alt="VisionX Logo"
-                width={28}
-                height={28}
+                width={30}
+                height={30}
                 className="w-full h-full object-contain"
                 priority
               />
             </div>
             <div className="flex flex-col min-w-0 justify-center">
-              <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="text-[13.5px] font-black tracking-tight text-slate-900 uppercase">
-                  VISIONX
-                </span>
-                <span className="text-[11px] font-extrabold tracking-tight text-blue-600 uppercase">
-                  WORKSPACE
-                </span>
-              </div>
-              <span className="text-[8.5px] font-bold tracking-[0.2em] text-slate-400 uppercase leading-none mt-1">
+              <span className="text-[15px] font-black tracking-tight text-blue-600 uppercase leading-none">
+                VISIONX
+              </span>
+              <span className="text-[15px] font-black tracking-tight text-blue-600 uppercase leading-none mt-1">
+                WORKSPACE
+              </span>
+              <span className="text-[9px] font-bold tracking-[0.16em] text-slate-400 uppercase leading-none mt-1">
                 FOR THE FUTURE
               </span>
             </div>

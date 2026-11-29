@@ -183,12 +183,12 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 shadow-xs">
+      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 shadow-xs">
         {/* Left Section: Mobile Menu + Breadcrumb & Current Page Info */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={onMobileMenuToggle}
-            className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 lg:hidden transition-colors cursor-pointer shrink-0"
+            className="p-2 -ml-1 rounded-xl text-slate-500 hover:bg-slate-100 lg:hidden transition-colors cursor-pointer shrink-0 touch-manipulation"
             title="Toggle Navigation Menu"
             aria-label="Toggle navigation menu"
           >
@@ -196,8 +196,8 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
           </button>
 
           {/* Desktop Breadcrumb & Current Route Title */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 shadow-2xs">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 shadow-2xs">
               <PageIcon className="w-4 h-4" />
             </div>
 
@@ -206,7 +206,7 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
                 <span className="hidden xl:inline text-[11px] font-semibold text-slate-400">
                   Workspace <span className="text-slate-300 mx-1">/</span>
                 </span>
-                <h1 className="text-sm font-bold text-slate-900 tracking-tight truncate">
+                <h1 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight truncate max-w-[150px] xs:max-w-[200px] sm:max-w-none">
                   {routeMeta.title}
                 </h1>
                 {isViewOnly && (
@@ -296,7 +296,7 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
 
             {/* Elevated Dropdown Popover */}
             {profileDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 {/* User Card Header */}
                 <div className="px-4 py-3 border-b border-slate-100 bg-slate-50/50">
                   <div className="flex items-center gap-3">

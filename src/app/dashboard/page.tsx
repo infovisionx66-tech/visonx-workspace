@@ -217,7 +217,7 @@ export default function DashboardPage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Welcome Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-blue-700 via-blue-800 to-blue-950 p-6 text-white shadow-lg relative overflow-hidden">
+        <div className="rounded-2xl bg-gradient-to-r from-blue-700 via-blue-800 to-blue-950 p-4 sm:p-6 text-white shadow-lg relative overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
@@ -232,7 +232,7 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              <h2 className="text-2xl font-bold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
                 {isCollege ? (
                   <>
                     Logged in as: <span className="text-amber-200">{stats?.collegeName || user.collegeName || user.name}</span>
@@ -263,7 +263,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {isViewOnly && (
                 <>
                   <Link
@@ -507,7 +507,7 @@ export default function DashboardPage() {
         {isAdmin && (
           <div className="space-y-6">
             {/* Top 10 Metrics */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               <StatsCard
                 title="Total Students"
                 value={loading ? '...' : stats?.totalStudents ?? 0}
@@ -652,7 +652,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Admin Approvals & Sanctioning Center */}
-            <div className="bg-white rounded-2xl border border-blue-200 shadow-sm p-6 space-y-5">
+            <div className="bg-white rounded-2xl border border-blue-200 shadow-sm p-4 sm:p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
@@ -666,42 +666,42 @@ export default function DashboardPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 bg-slate-100/80 p-1 rounded-xl text-xs font-semibold">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-slate-100/80 p-1 rounded-xl text-xs font-semibold w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setAdminApprovalTab('SUBMISSIONS')}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center ${
                       adminApprovalTab === 'SUBMISSIONS'
                         ? 'bg-white text-blue-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <FileCheck2 className="w-3.5 h-3.5" />
-                    Pending Submissions ({stats?.pendingReviews || 0})
+                    <FileCheck2 className="w-3.5 h-3.5 shrink-0" />
+                    <span className="xs:inline">Submissions</span> ({stats?.pendingReviews || 0})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAdminApprovalTab('ATTENDANCE')}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center ${
                       adminApprovalTab === 'ATTENDANCE'
                         ? 'bg-white text-blue-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <CalendarCheck className="w-3.5 h-3.5" />
-                    Pending Attendance ({stats?.pendingAttendanceCount || 0})
+                    <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span className="xs:inline">Attendance</span> ({stats?.pendingAttendanceCount || 0})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAdminApprovalTab('EVALUATIONS')}
-                    className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center ${
                       adminApprovalTab === 'EVALUATIONS'
                         ? 'bg-white text-blue-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <Award className="w-3.5 h-3.5" />
-                    Pending Evaluations ({stats?.pendingEvaluationsList?.length || 0})
+                    <Award className="w-3.5 h-3.5 shrink-0" />
+                    <span className="xs:inline">Evaluations</span> ({stats?.pendingEvaluationsList?.length || 0})
                   </button>
                 </div>
               </div>
@@ -1086,7 +1086,7 @@ export default function DashboardPage() {
         {/* TEACHER DASHBOARD */}
         {isTeacher && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               <StatsCard
                 title="Assigned Cohort"
                 value={loading ? '...' : stats?.assignedStudents ?? 0}
@@ -1362,7 +1362,7 @@ export default function DashboardPage() {
         {isStudent && (
           <div className="space-y-6">
             {/* Progress & Overview Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               <div className="bg-white rounded-xl p-5 border border-blue-200 shadow-sm md:col-span-1 flex flex-col justify-between">
                 <div>
                   <p className="text-xs font-bold text-blue-700 uppercase tracking-wider">Overall Progress</p>

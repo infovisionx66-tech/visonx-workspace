@@ -245,7 +245,7 @@ export default function CollegesPage() {
       header: 'Code',
       accessorKey: 'code',
       cell: (row) => (
-        <span className="font-mono text-xs font-semibold text-blue- bg-blue- px-2 py-0.5 rounded">
+        <span className="font-mono text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
           {row.code || '-'}
         </span>
       ),
@@ -271,7 +271,7 @@ export default function CollegesPage() {
       header: 'Teachers',
       cell: (row) => (
         <span className="font-semibold text-slate-800 text-xs flex items-center gap-1">
-          <GraduationCap className="w-3.5 h-3.5 text-blue-" />
+          <GraduationCap className="w-3.5 h-3.5 text-blue-600" />
           {row._count?.teachers || row.teachers?.length || 0}
         </span>
       ),
@@ -296,7 +296,7 @@ export default function CollegesPage() {
           <button
             type="button"
             onClick={() => setViewDetailsCollege(row)}
-            className="p-1.5 text-slate-500 hover:text-blue- rounded-lg hover:bg-blue- transition-colors"
+            className="p-1.5 text-slate-500 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
             title="View Details & Associated Teachers"
           >
             <Eye className="w-4 h-4" />
@@ -312,7 +312,7 @@ export default function CollegesPage() {
           <button
             type="button"
             onClick={() => handleOpenEdit(row)}
-            className="p-1.5 text-slate-500 hover:text-blue- rounded-lg hover:bg-slate-100 transition-colors"
+            className="p-1.5 text-slate-500 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors"
             title="Edit College"
           >
             <Edit2 className="w-4 h-4" />
@@ -336,7 +336,7 @@ export default function CollegesPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-blue-" />
+              <Building2 className="w-5 h-5 text-blue-600" />
               Colleges & Institutions Management
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -347,7 +347,7 @@ export default function CollegesPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-colors"
           >
             <Plus className="w-4 h-4" />
             Create College Account
@@ -389,7 +389,7 @@ export default function CollegesPage() {
                   placeholder="e.g. ABC College of Engineering"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -402,7 +402,7 @@ export default function CollegesPage() {
                   placeholder="e.g. ABC"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 uppercase font-mono"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 uppercase font-mono"
                 />
               </div>
 
@@ -413,7 +413,7 @@ export default function CollegesPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as any)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-medium"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-medium"
                 >
                   <option value="ACTIVE">ACTIVE (Visible in Login)</option>
                   <option value="INACTIVE">INACTIVE (Hidden in Login)</option>
@@ -429,7 +429,7 @@ export default function CollegesPage() {
                   placeholder="principal@abccollege.edu"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -442,7 +442,7 @@ export default function CollegesPage() {
                   placeholder="+91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -455,7 +455,7 @@ export default function CollegesPage() {
                   placeholder="Main Campus, Academic Block, Trivandrum"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
 
@@ -468,14 +468,14 @@ export default function CollegesPage() {
                   placeholder="e.g. Trivandrum, Kerala"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20"
                 />
               </div>
             </div>
 
             {/* Login Credentials Section */}
             <div className="pt-3 border-t border-slate-100">
-              <h4 className="text-xs font-bold text-blue- uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <KeyRound className="w-3.5 h-3.5" />
                 College Portal Login Credentials
               </h4>
@@ -489,7 +489,7 @@ export default function CollegesPage() {
                     placeholder="e.g. abc_admin"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono"
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono"
                   />
                   <p className="text-[10px] text-slate-400 mt-1">If blank, code or name will be auto-used.</p>
                 </div>
@@ -503,7 +503,7 @@ export default function CollegesPage() {
                       type="text"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono"
+                      className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono"
                     />
                     <p className="text-[10px] text-slate-400 mt-1">Hashed securely; user will be prompted to change.</p>
                   </div>
@@ -522,7 +522,7 @@ export default function CollegesPage() {
               <button
                 type="submit"
                 disabled={saveLoading}
-                className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm disabled:opacity-50"
+                className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm disabled:opacity-50"
               >
                 {saveLoading ? 'Saving...' : editingCollege ? 'Update College' : 'Create College & Account'}
               </button>
@@ -541,7 +541,7 @@ export default function CollegesPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 rounded-xl text-xs">
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">Code</span>
-                <span className="font-mono font-bold text-blue-">{viewDetailsCollege?.code || '-'}</span>
+                <span className="font-mono font-bold text-blue-600">{viewDetailsCollege?.code || '-'}</span>
               </div>
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">Status</span>
@@ -561,7 +561,7 @@ export default function CollegesPage() {
               </div>
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">Enrolled Students</span>
-                <span className="font-bold text-blue-">{viewDetailsCollege?._count?.students || 0}</span>
+                <span className="font-bold text-blue-600">{viewDetailsCollege?._count?.students || 0}</span>
               </div>
               <div className="col-span-2 sm:col-span-3">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">Address</span>
@@ -571,7 +571,7 @@ export default function CollegesPage() {
 
             <div>
               <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-blue-" />
+                <GraduationCap className="w-4 h-4 text-blue-600" />
                 Teachers Belonging to this College ({viewDetailsCollege?.teachers?.length || 0})
               </h4>
               <div className="border border-slate-200 rounded-xl overflow-hidden text-xs">
@@ -590,7 +590,7 @@ export default function CollegesPage() {
                         <tr key={t.id} className="hover:bg-slate-50/50">
                           <td className="p-2.5 font-bold text-slate-800">{t.name}</td>
                           <td className="p-2.5 text-slate-600">{t.department || '-'}</td>
-                          <td className="p-2.5 font-mono text-blue-">{t.user?.username || '-'}</td>
+                          <td className="p-2.5 font-mono text-blue-600">{t.user?.username || '-'}</td>
                           <td className="p-2.5"><StatusBadge status={t.status} size="sm" /></td>
                         </tr>
                       ))}
@@ -608,7 +608,7 @@ export default function CollegesPage() {
               <button
                 type="button"
                 onClick={() => setViewDetailsCollege(null)}
-                className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm"
+                className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm"
               >
                 Close
               </button>
@@ -625,14 +625,14 @@ export default function CollegesPage() {
         >
           {successTempPassword ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-blue- border border-blue- space-y-2 text-xs">
-                <span className="font-bold text-blue- block">Temporary Password Generated:</span>
-                <div className="flex items-center justify-between p-2 bg-white rounded border border-blue-">
-                  <span className="font-mono text-base font-bold text-blue-">{successTempPassword}</span>
+              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200200 space-y-2 text-xs">
+                <span className="font-bold text-blue-700 block">Temporary Password Generated:</span>
+                <div className="flex items-center justify-between p-2 bg-white rounded border border-blue-200">
+                  <span className="font-mono text-base font-bold text-blue-600">{successTempPassword}</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(successTempPassword)}
-                    className="p-1 text-blue- hover:bg-blue- rounded text-xs font-semibold flex items-center gap-1"
+                    className="p-1 text-blue-600600 hover:bg-blue-50 rounded text-xs font-semibold flex items-center gap-1"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -646,7 +646,7 @@ export default function CollegesPage() {
                 <button
                   type="button"
                   onClick={() => setResetModalCollege(null)}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl"
                 >
                   Done
                 </button>
@@ -663,7 +663,7 @@ export default function CollegesPage() {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
                 <p>
                   <strong className="text-slate-700">Account Username:</strong>{' '}
-                  <span className="font-mono text-blue- font-bold">
+                  <span className="font-mono text-blue-700 font-bold">
                     {resetModalCollege?.users?.[0]?.username}
                   </span>
                 </p>
@@ -681,7 +681,7 @@ export default function CollegesPage() {
                     minLength={6}
                     value={tempPassword}
                     onChange={(e) => setTempPassword(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-/20 font-mono font-bold"
+                    className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500500/20 font-mono font-bold"
                   />
                 </div>
               </div>
@@ -697,7 +697,7 @@ export default function CollegesPage() {
                 <button
                   type="submit"
                   disabled={resetLoading}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-blue- hover:bg-blue- rounded-xl shadow-sm disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm disabled:opacity-50"
                 >
                   {resetLoading ? 'Resetting...' : 'Reset Password'}
                 </button>

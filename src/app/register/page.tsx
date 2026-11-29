@@ -129,24 +129,35 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md p-2 border border-white/20 shadow-xl mb-3">
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#edf2fe] p-2 border border-blue-100 shadow-xl mb-3">
             <div className="relative w-full h-full">
               <Image src="/logo.png" alt="VisionX Logo" fill className="object-contain" priority />
             </div>
           </div>
-          <h2 className="text-3xl font-extrabold text-white">Student Account Registration</h2>
-          <p className="mt-1 text-sm text-blue-200">
+          <div className="flex flex-col items-center justify-center mb-2">
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-blue-500 uppercase leading-none">
+              VISIONX
+            </span>
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-blue-500 uppercase leading-none mt-1">
+              WORKSPACE
+            </span>
+            <p className="mt-1.5 text-[10px] text-slate-400 uppercase tracking-[0.2em] font-bold">
+              FOR THE FUTURE
+            </p>
+          </div>
+          <h2 className="text-lg sm:text-2xl font-extrabold text-white mt-2">Student Account Registration</h2>
+          <p className="mt-1 text-xs sm:text-sm text-blue-200">
             Create your account to start and manage your VisionX internship program.
           </p>
-          <p className="mt-1 text-xs text-blue-300">
+          <p className="mt-1 text-[11px] sm:text-xs text-blue-300">
             Only student accounts can be created here. Admin, Mentor, College, and College Teacher accounts are created exclusively by the Administrator.
           </p>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl p-6 sm:p-10 border border-white/40">
+        <div className="bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl p-4 sm:p-10 border border-white/40">
           {success ? (
             <div className="text-center py-8">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
