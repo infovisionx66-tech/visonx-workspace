@@ -145,7 +145,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
             </div>
             <div className="flex flex-col min-w-0 justify-center">
               <span className="text-[15px] font-black tracking-tight uppercase leading-none">
-                <span className="text-white">VISION</span>
+                <span className="text-white">VISION </span>
                 <span className="text-black">X</span>
               </span>
               <span className="text-[15px] font-black tracking-tight text-white uppercase leading-none mt-1">

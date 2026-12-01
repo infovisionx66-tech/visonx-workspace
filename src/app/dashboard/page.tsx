@@ -223,7 +223,7 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-blue-500/80 backdrop-blur-md border border-white/25 uppercase tracking-wider">
                   <span>
-                    <span className="text-white">VISION</span>
+                    <span className="text-white">VISION </span>
                     <span className="text-black">X</span>
                   </span>
                   <span className="text-white">WORKSPACE</span>
@@ -254,7 +254,7 @@ export default function DashboardPage() {
                 ) : isStudent ? (
                   `Welcome, ${stats?.profile?.name || user.name}`
                 ) : (
-                  `Welcome to visionx workspace, ${user.name}`
+                  `Welcome to vision x workspace, ${user.name}`
                 )}
               </h2>
 

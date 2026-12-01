@@ -140,7 +140,7 @@ export default function RegisterPage() {
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-lg sm:text-xl font-black tracking-tight uppercase leading-none">
-                <span className="text-white">VISION</span>
+                <span className="text-white">VISION </span>
                 <span className="text-black">X</span>
               </span>
               <span className="text-lg sm:text-xl font-black tracking-tight text-white uppercase leading-none mt-1">
@@ -170,7 +170,7 @@ export default function RegisterPage() {
               <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
                 Welcome <span className="font-semibold text-slate-800">{studentName}</span>! Your
                 student account (<span className="font-mono text-blue-700">{universityId}</span>)
-                has been registered successfully in visionx workspace.
+                has been registered successfully in vision x workspace.
               </p>
               <div className="mt-6">
                 <Link

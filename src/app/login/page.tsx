@@ -276,7 +276,7 @@ export default function LoginPage() {
           </div>
           <div className="flex flex-col justify-center">
             <span className="text-xl sm:text-2xl font-black tracking-tight uppercase leading-none">
-              <span className="text-white">VISION</span>
+              <span className="text-white">VISION </span>
               <span className="text-black">X</span>
             </span>
             <span className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase leading-none mt-1">

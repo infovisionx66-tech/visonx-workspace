@@ -121,7 +121,7 @@ export default function SettingsPage() {
               </div>
               <div className="flex flex-col">
                 <span className="text-xs font-black tracking-tight uppercase leading-none">
-                  <span className="text-white">VISION</span>
+                  <span className="text-white">VISION </span>
                   <span className="text-black">X</span>
                 </span>
                 <span className="text-xs font-black tracking-tight text-white uppercase leading-none mt-0.5">

@@ -3,8 +3,8 @@ import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
-  title: 'visionx workspace - for the future',
-  description: 'visionx workspace - for the future',
+  title: 'vision x workspace - for the future',
+  description: 'vision x workspace - for the future',
   icons: {
     icon: '/logo.png',
   },
