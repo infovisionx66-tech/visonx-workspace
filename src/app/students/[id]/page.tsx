@@ -389,7 +389,7 @@ export default function StudentProfilePage() {
                               Preview PDF
                             </button>
                             <a
-                              href={ver.fileUrl}
+                              href={ver.fileUrl.includes('?') ? `${ver.fileUrl}&download=true` : `${ver.fileUrl}?download=true`}
                               download={ver.fileName}
                               className="p-1 text-slate-500 hover:text-blue-600"
                               title="Download"
@@ -482,8 +482,8 @@ export default function StudentProfilePage() {
                 </p>
               </div>
               <a
-                href={`/api/reports/attendance?studentId=${student.id}&format=pdf`}
-                target="_blank"
+                href={`/api/reports/attendance?studentId=${student.id}&format=pdf&download=true`}
+                download
                 className="mt-4 w-full py-2 px-3 text-xs font-semibold text-center text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs flex items-center justify-center gap-1.5"
               >
                 <FileDown className="w-3.5 h-3.5" />
@@ -500,8 +500,8 @@ export default function StudentProfilePage() {
                 </p>
               </div>
               <a
-                href={`/api/reports/evaluation?studentId=${student.id}&format=pdf`}
-                target="_blank"
+                href={`/api/reports/evaluation?studentId=${student.id}&format=pdf&download=true`}
+                download
                 className="mt-4 w-full py-2 px-3 text-xs font-semibold text-center text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs flex items-center justify-center gap-1.5"
               >
                 <FileDown className="w-3.5 h-3.5" />

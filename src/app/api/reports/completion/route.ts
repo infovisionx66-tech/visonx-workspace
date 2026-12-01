@@ -65,14 +65,18 @@ export async function GET(req: NextRequest) {
     };
 
     if (format === 'pdf') {
+      const isDownload = searchParams.get('download') === 'true';
+      const disposition = isDownload ? 'attachment' : 'inline';
       const doc = generateCompletionPdf(reportData);
       const pdfBuffer = Buffer.from(doc.output('arraybuffer'));
 
-      return new NextResponse(pdfBuffer, {
+      return new NextResponse(new Uint8Array(pdfBuffer), {
         status: 200,
         headers: {
           'Content-Type': 'application/pdf',
-          'Content-Disposition': `attachment; filename="Completion_Certificate_${student.universityId}.pdf"`,
+          'Content-Disposition': `${disposition}; filename="Completion_Certificate_${student.universityId}.pdf"`,
+          'Content-Length': String(pdfBuffer.length),
+          'Cache-Control': 'no-store',
         },
       });
     }

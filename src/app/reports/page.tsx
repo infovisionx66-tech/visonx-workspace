@@ -130,11 +130,10 @@ export default function ReportsPage() {
                 Preview PDF
               </button>
               <a
-                href={attendanceUrl}
+                href={`${attendanceUrl}&download=true`}
                 download
-                className={`flex-1 xs:flex-initial py-2 px-4 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 ${
-                  !canDownload ? 'pointer-events-none opacity-50' : 'cursor-pointer'
-                }`}
+                className={`flex-1 xs:flex-initial py-2 px-4 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 ${!canDownload ? 'pointer-events-none opacity-50' : 'cursor-pointer'
+                  }`}
               >
                 <Download className="w-3.5 h-3.5" />
                 Download
@@ -171,11 +170,10 @@ export default function ReportsPage() {
                 Preview PDF
               </button>
               <a
-                href={evaluationUrl}
+                href={`${evaluationUrl}&download=true`}
                 download
-                className={`flex-1 xs:flex-initial py-2 px-4 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 ${
-                  !canDownload ? 'pointer-events-none opacity-50' : 'cursor-pointer'
-                }`}
+                className={`flex-1 xs:flex-initial py-2 px-4 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 ${!canDownload ? 'pointer-events-none opacity-50' : 'cursor-pointer'
+                  }`}
               >
                 <Download className="w-3.5 h-3.5" />
                 Download

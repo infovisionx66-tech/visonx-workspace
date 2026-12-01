@@ -203,13 +203,18 @@ export default function SubmissionReviewPage() {
                   <a
                     href={selectedVersion.fileUrl}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="p-1 text-slate-600 hover:text-blue-600"
                     title="Fullscreen"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                   </a>
                   <a
-                    href={selectedVersion.fileUrl}
+                    href={
+                      selectedVersion.fileUrl.includes('?')
+                        ? `${selectedVersion.fileUrl}&download=true`
+                        : `${selectedVersion.fileUrl}?download=true`
+                    }
                     download={selectedVersion.fileName}
                     className="p-1 text-slate-600 hover:text-blue-600"
                     title="Download"
@@ -221,7 +226,7 @@ export default function SubmissionReviewPage() {
             </div>
 
             {/* Embedded PDF Viewer */}
-            <div className="bg-slate-100 rounded-2xl border border-slate-200/80 shadow-xs h-[650px] overflow-hidden flex flex-col">
+            <div className="bg-slate-100 rounded-2xl border border-slate-200/80 shadow-xs h-[420px] sm:h-[550px] lg:h-[650px] overflow-hidden flex flex-col">
               {selectedVersion ? (
                 <iframe
                   src={`${selectedVersion.fileUrl}#toolbar=1&navpanes=0`}

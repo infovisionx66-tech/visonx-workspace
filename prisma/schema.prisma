@@ -605,3 +605,20 @@ model Notification {
   @@index([read])
   @@index([createdAt])
 }
+
+model StoredFile {
+  id                String   @id @default(uuid())
+  fileKey           String   @unique
+  fileName          String
+  mimeType          String   @default("application/pdf")
+  fileSize          Int
+  data              Bytes?
+  storageProvider   String   @default("database")
+  driveFileId       String?
+  driveWebViewLink  String?
+  driveDownloadLink String?
+  category          String?
+  createdAt         DateTime @default(now())
+
+  @@index([fileKey])
+}

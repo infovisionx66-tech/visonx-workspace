@@ -155,7 +155,7 @@ export default function AssignmentsPage() {
       let attachmentUrl: string | undefined = undefined;
       let attachmentName: string | undefined = undefined;
 
-      // If an attachment file is selected, upload it to Google Drive / storage first
+      // If an attachment file is selected, upload it to cloud storage first
       if (attachmentFile) {
         const formData = new FormData();
         formData.append('file', attachmentFile);
@@ -166,11 +166,24 @@ export default function AssignmentsPage() {
           method: 'POST',
           body: formData,
         });
-        const uploadData = await uploadRes.json();
-        if (uploadData.success && uploadData.data) {
-          attachmentUrl = uploadData.data.fileUrl;
-          attachmentName = uploadData.data.fileName;
+
+        if (uploadRes.status === 413) {
+          setCreateError('Attachment is too large (max ~4 MB on cloud server). Please compress the file and retry.');
+          setCreateLoading(false);
+          return;
         }
+
+        const isJson = uploadRes.headers.get('content-type')?.includes('application/json');
+        const uploadData = isJson ? await uploadRes.json() : null;
+
+        if (!uploadRes.ok || !uploadData?.success || !uploadData?.data) {
+          setCreateError(uploadData?.message || 'Failed to upload assignment attachment. Please try again.');
+          setCreateLoading(false);
+          return;
+        }
+
+        attachmentUrl = uploadData.data.fileUrl;
+        attachmentName = uploadData.data.fileName;
       }
 
       const res = await fetch('/api/assignments', {
@@ -238,10 +251,17 @@ export default function AssignmentsPage() {
         method: 'POST',
         body: formData,
       });
-      const data = await res.json();
 
-      if (!data.success) {
-        setUploadError(data.message || 'Failed to upload PDF work');
+      if (res.status === 413) {
+        setUploadError('PDF file exceeds the cloud upload limit (~4 MB). Please compress your PDF and try again.');
+        return;
+      }
+
+      const isJson = res.headers.get('content-type')?.includes('application/json');
+      const data = isJson ? await res.json() : null;
+
+      if (!res.ok || !data?.success) {
+        setUploadError(data?.message || 'Failed to upload PDF work');
       } else {
         setUploadSuccess(data.message || 'Work submitted successfully!');
         setTimeout(() => {

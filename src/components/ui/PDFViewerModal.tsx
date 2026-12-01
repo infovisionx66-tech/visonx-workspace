@@ -23,6 +23,11 @@ export function PDFViewerModal({
 
   const handleZoomIn = () => setZoom((prev) => Math.min(200, prev + 25));
   const handleZoomOut = () => setZoom((prev) => Math.max(50, prev - 25));
+  const downloadUrl = fileUrl.includes('download=true')
+    ? fileUrl
+    : fileUrl.includes('?')
+    ? `${fileUrl}&download=true`
+    : `${fileUrl}?download=true`;
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={fileName} maxWidth="4xl">
@@ -61,7 +66,7 @@ export function PDFViewerModal({
               <span className="hidden sm:inline">Fullscreen</span>
             </a>
             <a
-              href={fileUrl}
+              href={downloadUrl}
               download={fileName}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
               title="Download PDF"

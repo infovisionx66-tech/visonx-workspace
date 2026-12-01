@@ -28,7 +28,13 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `Document saved successfully (${saved.storageProvider === 'google_drive' ? 'Uploaded to Google Drive' : 'Stored locally'})`,
+      message: `Document saved successfully (${
+        saved.storageProvider === 'google_drive'
+          ? 'Uploaded to Google Drive'
+          : saved.storageProvider === 'database'
+          ? 'Saved to Cloud Storage'
+          : 'Stored locally'
+      })`,
       data: {
         fileKey: saved.fileKey,
         fileName: saved.fileName,

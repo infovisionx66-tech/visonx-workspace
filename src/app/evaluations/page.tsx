@@ -605,7 +605,7 @@ export default function EvaluationsPage() {
                   Edit Submitted Details
                 </button>
                 <a
-                  href="/api/reports/evaluation?format=pdf"
+                  href="/api/reports/evaluation?format=pdf&download=true"
                   download
                   className="px-3 py-1.5 text-xs font-semibold text-white bg-amber-700 hover:bg-amber-800 rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
@@ -667,7 +667,7 @@ export default function EvaluationsPage() {
                   Update Details
                 </button>
                 <a
-                  href="/api/reports/evaluation?format=pdf"
+                  href="/api/reports/evaluation?format=pdf&download=true"
                   download
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-all cursor-pointer"
                 >
