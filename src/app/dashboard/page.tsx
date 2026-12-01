@@ -221,8 +221,12 @@ export default function DashboardPage() {
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md border border-white/20 uppercase tracking-wider">
-                  visionx workspace
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-blue-500/80 backdrop-blur-md border border-white/25 uppercase tracking-wider">
+                  <span>
+                    <span className="text-white">VISION</span>
+                    <span className="text-black">X</span>
+                  </span>
+                  <span className="text-white">WORKSPACE</span>
                 </span>
                 {isViewOnly && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-amber-950">

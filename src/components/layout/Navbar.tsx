@@ -176,7 +176,15 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
   // Get user avatar initials
   const getInitials = (name?: string) => {
     if (!name) return 'U';
-    const parts = name.trim().split(/\s+/);
+    const cleaned = name
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/^(Dr|Mr|Mrs|Ms|Prof)\.?\s+/i, '')
+      .trim();
+    const parts = cleaned
+      .split(/\s+/)
+      .map((p) => p.replace(/[^a-zA-Z0-9]/g, ''))
+      .filter(Boolean);
+    if (parts.length === 0) return 'U';
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   };
@@ -265,12 +273,13 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setProfileDropdownOpen((prev) => !prev)}
-              className="flex items-center gap-2.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200 cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2.5 p-1 pr-2 sm:px-2.5 sm:py-1.5 rounded-full sm:rounded-xl bg-slate-50/90 sm:bg-transparent hover:bg-slate-100 transition-colors border border-slate-200/80 sm:border-transparent hover:border-slate-200 cursor-pointer touch-manipulation"
               title="User Account Menu"
+              aria-label="User Account Menu"
               aria-expanded={profileDropdownOpen}
             >
               {/* User Avatar Circle with Initials */}
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-xs ring-2 ring-white">
+              <div className="w-8 h-8 rounded-full sm:rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs leading-none tracking-tight shadow-xs ring-2 ring-white select-none shrink-0">
                 {getInitials(user.name)}
               </div>
 
@@ -288,7 +297,7 @@ export function Navbar({ onMobileMenuToggle }: NavbarProps) {
               </div>
 
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 hidden sm:block ${
+                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
                   profileDropdownOpen ? 'rotate-180' : ''
                 }`}
               />

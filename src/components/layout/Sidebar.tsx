@@ -131,9 +131,9 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
         }`}
       >
         {/* Brand header */}
-        <div className="flex h-20 items-center justify-between px-4 sm:px-5 border-b border-slate-200/80 bg-white">
+        <div className="flex h-20 items-center justify-between px-4 sm:px-5 border-b border-blue-700/30 bg-gradient-to-r from-blue-600 to-blue-500">
           <Link href="/dashboard" className="flex items-center gap-3 min-w-0 group">
-            <div className="relative w-11 h-11 rounded-full bg-[#edf2fe] border border-blue-100 flex items-center justify-center shrink-0 p-1.5 group-hover:scale-105 transition-transform shadow-2xs">
+            <div className="relative w-11 h-11 rounded-full bg-white border border-blue-200 flex items-center justify-center shrink-0 p-1.5 group-hover:scale-105 transition-transform shadow-sm">
               <Image
                 src="/logo.png"
                 alt="VisionX Logo"
@@ -144,13 +144,14 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
               />
             </div>
             <div className="flex flex-col min-w-0 justify-center">
-              <span className="text-[15px] font-black tracking-tight text-blue-600 uppercase leading-none">
-                VISIONX
+              <span className="text-[15px] font-black tracking-tight uppercase leading-none">
+                <span className="text-white">VISION</span>
+                <span className="text-black">X</span>
               </span>
-              <span className="text-[15px] font-black tracking-tight text-blue-600 uppercase leading-none mt-1">
+              <span className="text-[15px] font-black tracking-tight text-white uppercase leading-none mt-1">
                 WORKSPACE
               </span>
-              <span className="text-[9px] font-bold tracking-[0.16em] text-slate-400 uppercase leading-none mt-1">
+              <span className="text-[9px] font-bold tracking-[0.16em] text-blue-100 uppercase leading-none mt-1">
                 FOR THE FUTURE
               </span>
             </div>
@@ -158,7 +159,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
 
           <button
             onClick={onMobileClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 lg:hidden cursor-pointer transition-colors"
+            className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 lg:hidden cursor-pointer transition-colors"
             title="Close menu"
             aria-label="Close menu"
           >

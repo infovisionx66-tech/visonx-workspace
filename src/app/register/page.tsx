@@ -129,35 +129,38 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-b from-blue-700 via-blue-500 via-35% to-white py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-6 sm:mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#edf2fe] p-2 border border-blue-100 shadow-xl mb-3">
-            <div className="relative w-full h-full">
-              <Image src="/logo.png" alt="VisionX Logo" fill className="object-contain" priority />
+          <div className="inline-flex items-center gap-3.5 px-2 py-1 mb-3 text-left">
+            <div className="inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-1.5 border border-blue-200 shadow-lg shrink-0">
+              <div className="relative w-full h-full">
+                <Image src="/logo.png" alt="VisionX Logo" fill className="object-contain" priority />
+              </div>
+            </div>
+            <div className="flex flex-col justify-center">
+              <span className="text-lg sm:text-xl font-black tracking-tight uppercase leading-none">
+                <span className="text-white">VISION</span>
+                <span className="text-black">X</span>
+              </span>
+              <span className="text-lg sm:text-xl font-black tracking-tight text-white uppercase leading-none mt-1">
+                WORKSPACE
+              </span>
+              <p className="mt-1.5 text-[9px] text-blue-100 uppercase tracking-[0.2em] font-bold leading-none">
+                FOR THE FUTURE
+              </p>
             </div>
           </div>
-          <div className="flex flex-col items-center justify-center mb-2">
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-blue-500 uppercase leading-none">
-              VISIONX
-            </span>
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-blue-500 uppercase leading-none mt-1">
-              WORKSPACE
-            </span>
-            <p className="mt-1.5 text-[10px] text-slate-400 uppercase tracking-[0.2em] font-bold">
-              FOR THE FUTURE
-            </p>
-          </div>
           <h2 className="text-lg sm:text-2xl font-extrabold text-white mt-2">Student Account Registration</h2>
-          <p className="mt-1 text-xs sm:text-sm text-blue-200">
+          <p className="mt-1 text-xs sm:text-sm text-blue-50">
             Create your account to start and manage your VisionX internship program.
           </p>
-          <p className="mt-1 text-[11px] sm:text-xs text-blue-300">
+          <p className="mt-1 text-[11px] sm:text-xs text-blue-100">
             Only student accounts can be created here. Admin, Mentor, College, and College Teacher accounts are created exclusively by the Administrator.
           </p>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl p-4 sm:p-10 border border-white/40">
+        <div className="bg-white/95 backdrop-blur-xl shadow-2xl shadow-blue-900/10 rounded-2xl p-4 sm:p-10 border border-blue-100/80">
           {success ? (
             <div className="text-center py-8">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -416,11 +419,10 @@ export default function RegisterPage() {
                             key={opt.id}
                             type="button"
                             onClick={() => setDurationValue(opt.value)}
-                            className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all ${
-                              durationValue === opt.value
-                                ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                            }`}
+                            className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all ${durationValue === opt.value
+                              ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                              }`}
                           >
                             {opt.label}
                           </button>

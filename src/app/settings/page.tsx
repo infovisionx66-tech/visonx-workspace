@@ -115,16 +115,19 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
-              <div className="relative w-12 h-12 rounded-full bg-[#edf2fe] border border-blue-200 p-1.5 flex items-center justify-center shrink-0">
+            <div className="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 border border-blue-400/40 shadow-xs mt-2">
+              <div className="relative w-11 h-11 rounded-full bg-white border border-blue-200 p-1.5 flex items-center justify-center shrink-0">
                 <Image src="/logo.png" alt="VisionX Logo" fill className="object-contain p-1" />
               </div>
               <div className="flex flex-col">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-xs font-black tracking-tight text-blue-600 uppercase">VISIONX</span>
-                  <span className="text-xs font-black tracking-tight text-blue-600 uppercase">WORKSPACE</span>
-                </div>
-                <span className="text-[9px] font-bold tracking-[0.16em] text-slate-400 uppercase mt-0.5">FOR THE FUTURE</span>
+                <span className="text-xs font-black tracking-tight uppercase leading-none">
+                  <span className="text-white">VISION</span>
+                  <span className="text-black">X</span>
+                </span>
+                <span className="text-xs font-black tracking-tight text-white uppercase leading-none mt-0.5">
+                  WORKSPACE
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.16em] text-blue-100 uppercase mt-1 leading-none">FOR THE FUTURE</span>
               </div>
             </div>
           </div>

@@ -78,7 +78,7 @@ function addHeader(doc: jsPDF, title: string, reportNumber: string) {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('VISIONX WORKSPACE  |  FOR THE FUTURE', 14, 12);
+  doc.text('VISIONX', 14, 12);
 
   // Subtitle & Report ID
   doc.setTextColor(TEXT_DARK[0], TEXT_DARK[1], TEXT_DARK[2]);

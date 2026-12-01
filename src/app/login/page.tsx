@@ -259,35 +259,38 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex flex-col justify-center py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-b from-blue-700 via-blue-500 via-35% to-white flex flex-col justify-center py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
       {/* Brand Header */}
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center">
-        <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#edf2fe] p-2.5 border border-blue-100 shadow-xl mb-3">
-          <div className="relative w-full h-full">
-            <Image
-              src="/logo.png"
-              alt="VisionX Logo"
-              fill
-              className="object-contain"
-              priority
-            />
+        <div className="inline-flex items-center gap-3.5 px-2 py-1 mb-1 text-left">
+          <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-2 border border-blue-200 shadow-lg shrink-0">
+            <div className="relative w-full h-full">
+              <Image
+                src="/logo.png"
+                alt="VisionX Logo"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
           </div>
-        </div>
-        <div className="flex flex-col items-center justify-center">
-          <span className="text-2xl sm:text-3xl font-black tracking-tight text-blue-500 uppercase leading-none">
-            VISIONX
-          </span>
-          <span className="text-2xl sm:text-3xl font-black tracking-tight text-blue-500 uppercase leading-none mt-1">
-            WORKSPACE
-          </span>
-          <p className="mt-2 text-xs text-slate-400 uppercase tracking-[0.2em] font-bold">
-            FOR THE FUTURE
-          </p>
+          <div className="flex flex-col justify-center">
+            <span className="text-xl sm:text-2xl font-black tracking-tight uppercase leading-none">
+              <span className="text-white">VISION</span>
+              <span className="text-black">X</span>
+            </span>
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase leading-none mt-1">
+              WORKSPACE
+            </span>
+            <p className="mt-1.5 text-[10px] text-blue-100 uppercase tracking-[0.2em] font-bold leading-none">
+              FOR THE FUTURE
+            </p>
+          </div>
         </div>
       </div>
 
       <div className="mt-4 sm:mt-6 sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-white/95 backdrop-blur-xl py-6 px-4 sm:py-8 sm:px-10 shadow-2xl rounded-2xl border border-white/40">
+        <div className="bg-white/95 backdrop-blur-xl py-6 px-4 sm:py-8 sm:px-10 shadow-2xl shadow-blue-900/10 rounded-2xl border border-blue-100/80">
 
           {/* Error Alert */}
           {error && (
